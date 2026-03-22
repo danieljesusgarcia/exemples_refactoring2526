@@ -2,46 +2,41 @@ package org.entdes.refactor;
 
 public class Calculadora {
 
-    public int calcularAreaRectangle(int a, int b) {
-        return multiplicar(a, b);
-    }
+    private static final double TAXA_REDUIDA = 0.1;
+    private static final double TAXA_GENERAL = 0.21;
 
-    private int multiplicar(int a, int b) {
+    public int calcularAreaRectangle(int a, int b) {
         return a * b;
     }
 
     public boolean esNombreParell(int a) {
-        return comprovarSiEsParell(a);
-    }
-
-    private boolean comprovarSiEsParell(int a) {
         return a % 2 == 0;
     }
-    
-    public double calcularPreuFinal(double a, int b, double c) {
-        double d = afegirImpostos(a, b);
-        return aplicarDescompte(d, c);
+
+    public double calcularPreuFinal(double preuBase, int tipusImpost, double valorDescompte) {
+        double preuDespresImpostos = afegirImpostos(preuBase, tipusImpost);
+        return aplicarDescompte(preuDespresImpostos, valorDescompte);
     }
 
 
 
-    private double afegirImpostos(double a, int b) {
-        double c = 0;
-        switch (b) {
+    private double afegirImpostos(double preuBase, int tipusImpost) {
+        double taxaImpost = 0;
+        switch (tipusImpost) {
             case 1:
-                c = 0.21;
+                taxaImpost = TAXA_GENERAL;
                 break;
             case 2:
-                c = 0.1;
+                taxaImpost = TAXA_REDUIDA;
                 break;
             default:
                 break;
         }
-        return a + (a * c);
+        return preuBase + (preuBase * taxaImpost);
     }
 
-    private double aplicarDescompte(double a, double b) {
-        return a - (a * b);
+    private double aplicarDescompte(double preuBase, double quantitatDescompte) {
+        return preuBase - (preuBase * quantitatDescompte);
     }
 
     public static void main(String[] args) {

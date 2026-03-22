@@ -1,6 +1,6 @@
 package org.entdes.refactor;
 
-class Personatge {
+abstract class Personatge {
     protected String nom;
         private String tipus;
     
@@ -9,27 +9,58 @@ class Personatge {
             this.tipus = tipus;
     }
 
-    public void atacar() {
-        if(tipus.equals("Tirador")) {
-            System.out.println(nom + " dispara amb una arma de foc!");
-        } else if(tipus.equals("Arquer")) {
-            System.out.println(nom + " llença una fletxa!");
-        } else if(tipus.equals("Lluitador")) {
-            System.out.println(nom + " dona un cop de puny!");
-        }
-    }
+    abstract public void atacar();
 }
 
 
 public class ConditionalPolymorphism {
 
     public static void main(String[] args) {
-        Personatge tirador = new Personatge("John", "Tirador");
-        Personatge arquer = new Personatge("Robin", "Arquer");
-        Personatge lluitador = new Personatge("Bruce", "Lluitador");
+        Personatge tirador = new Tirador("John", "Tirador");
+        Personatge arquer = new Arquer("Robin", "Arquer");
+        Personatge lluitador = new Lluitador("Bruce", "Lluitador");
 
         tirador.atacar();
         arquer.atacar();
         lluitador.atacar();
     }
+}
+
+final class Tirador extends Personatge {
+
+    public Tirador(String nom, String tipus) {
+        super(nom,tipus);
+    }
+    
+    @Override
+    public void atacar() {
+        System.out.println(nom + " dispara amb una arma de foc!");
+    }
+
+}
+
+final class Arquer extends Personatge {
+
+    public Arquer(String nom, String tipus) {
+        super(nom,tipus);
+    }
+    
+    @Override
+    public void atacar() {
+            System.out.println(nom + " llença una fletxa!");
+    }
+
+}
+
+final class Lluitador extends Personatge {
+
+    public Lluitador(String nom, String tipus) {
+        super(nom,tipus);
+    }
+    
+    @Override
+    public void atacar() {
+            System.out.println(nom + " dona un cop de puny!");
+    }
+
 }

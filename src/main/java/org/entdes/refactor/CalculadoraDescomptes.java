@@ -4,7 +4,7 @@ public class CalculadoraDescomptes {
 
     public int calcularDescompteComanda(int preu, int quantitat) {
         // Validar entrada
-        if (preu <= 0 || quantitat <= 0) {
+        if (esInputInvalid(preu, quantitat)) {
             return 0;
         }
         // Calcular descompte
@@ -13,9 +13,13 @@ public class CalculadoraDescomptes {
         return descompte;
     }
 
+    private boolean esInputInvalid(int preu, int quantitat) {
+        return preu <= 0 || quantitat <= 0;
+    }
+
     public int calcularDescompteDevolucio(int preu, int quantitat) {
         // Validar entrada
-        if (preu <= 0 || quantitat <= 0) {
+        if (esInputInvalid(preu, quantitat)) {
             return 0;
         }
         // Calcular descompte
